@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 智能助手</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🤖 AI 助手</h2>
+            </div>
+            <div class="conversation-list">
+                <div class="conversation-item active">
+                    <span>当前对话</span>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <button id="newChatBtn" class="btn-secondary">
+                    <span>+</span> 新建对话
+                </button>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-area">
+            <!-- 聊天头部 -->
+            <header class="chat-header">
+                <div class="chat-info">
+                    <h1>AI 智能对话</h1>
+                    <p class="status-text">在线</p>
+                </div>
+                <div class="chat-settings">
+                    <span id="userInfo" class="user-info"></span>
+                    <label class="toggle">
+                        <input type="checkbox" id="streamToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">流式响应</span>
+                    <button id="logoutBtn" class="btn-logout">登出</button>
+                </div>
+            </header>
+
+            <!-- 消息列表 -->
+            <div class="messages-container" id="messagesContainer">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-text">你好！我是 AI 智能助手，有什么我可以帮助你的吗？</div>
+                        <div class="message-time" id="welcomeTime"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="输入你的问题..." 
+                        rows="1"
+                        autocomplete="off"
+                    ></textarea>
+                    <button id="sendBtn" class="btn-primary">
+                        <span>发送</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
